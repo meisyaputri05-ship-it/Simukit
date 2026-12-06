@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'dashboard_guru_temp_screen.dart';
+import 'register_guru_screen.dart';
 
 class LoginGuruPalette {
   static const Color ebonyClay = Color(0xFF252444);
@@ -19,9 +19,6 @@ class LoginGuruScreen extends StatefulWidget {
   });
 
   final VoidCallback? onRegisterTap;
-
-  /// Kembalikan `true` jika login valid, `false` jika gagal.
-  /// Jika null, validasi dasar mengecek field tidak kosong.
   final Future<bool> Function(String username, String password)? onLoginSubmit;
 
   @override
@@ -45,7 +42,7 @@ class _LoginGuruScreenState extends State<LoginGuruScreen> {
     if (_isSubmitting) return;
 
     final username = _usernameController.text.trim();
-    final password = _passwordController.text;
+    final password = _passwordController.text.trim();
 
     setState(() => _isSubmitting = true);
 
@@ -135,15 +132,15 @@ class _LoginGuruScreenState extends State<LoginGuruScreen> {
                   const SizedBox(height: 8),
                   const _SimuKitBrandHeader(
                     logoSize: 155,
-                    logoTeksHeight: 58,
+                    logoTeksHeight: 46,
                     subtitle: 'Simulasi Merakit',
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   Text(
                     'Login Guru',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.baloo2(
-                      fontSize: 17,
+                      fontSize: 18,
                       fontWeight: FontWeight.w800,
                       color: LoginGuruPalette.ebonyClay,
                       height: 1.15,
@@ -204,7 +201,7 @@ class _LoginGuruScreenState extends State<LoginGuruScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 24),
                   _BrutalActionButton(
                     label: _isSubmitting ? 'Memproses...' : 'Login',
                     onTap: _isSubmitting ? null : _handleLogin,
@@ -222,7 +219,15 @@ class _LoginGuruScreenState extends State<LoginGuruScreen> {
                   const SizedBox(height: 8),
                   Center(
                     child: InkWell(
-                      onTap: widget.onRegisterTap ?? () {},
+                      onTap: widget.onRegisterTap ??
+                          () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const RegisterGuruScreen(),
+                              ),
+                            );
+                          },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
@@ -319,7 +324,7 @@ class _LoginStatusScaffold extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/patternbg.png',
+              'assets/image/patternbg.png',
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) =>
                   const ColoredBox(color: LoginGuruPalette.almond),
@@ -433,7 +438,6 @@ class _SimuKitBrandHeader extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // 1. Logo Kotak Utama (PNG - sama persis dengan Login Siswa)
         Container(
           width: logoSize,
           height: logoSize,
@@ -447,8 +451,6 @@ class _SimuKitBrandHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-
-        // 2. Logo Teks "SimuKit - Simulasi Merakit" (PNG)
         Image.asset(
           'assets/image/logoteks.png',
           height: logoTeksHeight,

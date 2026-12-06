@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'profil_guru_screen.dart';
 import 'monitoring_kelas_screen.dart';
 import 'buat_tugas_screen.dart';
@@ -25,89 +26,107 @@ class DashboardGuruEmptyScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: oldLace,
       body: SafeArea(
-        child: Stack(
-          children: [
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-              child: Column(
-                children: [
-                  const HeaderGuruUniversalWidget(title: 'Dashboard Guru'),
-                  Expanded(
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(
-                            'KELAS MASIH KOSONG,\nBUKA PROFIL UNTUK\nMEMBUAT KELAS',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Baloo',
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              color: ebonyClay,
-                              height: 1.25,
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          SizedBox(
-                            width: 240,
-                            height: 48,
-                            child: ElevatedButton(
-                              onPressed: () => _bukaProfil(context),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: saffronMango,
-                                elevation: 0,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  side: const BorderSide(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0,
+                    vertical: 16.0,
+                  ),
+                  child: Column(
+                    children: [
+                      const HeaderGuruUniversalWidget(title: 'Dashboard Guru'),
+                      Expanded(
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'KELAS MASIH KOSONG,\nBUKA PROFIL UNTUK\nMENAMBAHKAN KELAS',
+                                  textAlign: TextAlign.center,
+                                  style: GoogleFonts.baloo2(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w800,
                                     color: ebonyClay,
-                                    width: 1.5,
+                                    height: 1.25,
                                   ),
                                 ),
-                              ),
-                              child: const Text(
-                                'Buka Profil',
-                                style: TextStyle(
-                                  fontFamily: 'Baloo',
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800,
-                                  color: ebonyClay,
+                                const SizedBox(height: 36),
+                                Container(
+                                  width: double.infinity,
+                                  height: 48,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: ebonyClay,
+                                        offset: Offset(0, 3.5),
+                                        blurRadius: 0,
+                                      ),
+                                    ],
+                                  ),
+                                  child: ElevatedButton(
+                                    onPressed: () => _bukaProfil(context),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: saffronMango,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                        side: const BorderSide(
+                                          color: ebonyClay,
+                                          width: 1.6,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      'Buka Profil',
+                                      style: GoogleFonts.baloo2(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w800,
+                                        color: ebonyClay,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
                           ),
-                        ],
+                        ),
                       ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 18,
+                  child: Center(
+                    child: FloatingNavbarGuruWidget(
+                      activeIndex: 0,
+                      onTapHome: () {},
+                      onTapAdd: () {
+                        tampilkanDialogBuatTugasAtauAsesmen(context);
+                      },
+                      onTapPresentasi: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const MonitoringKelasScreen(),
+                          ),
+                        );
+                      },
+                      onTapProfil: () => _bukaProfil(context),
                     ),
                   ),
-                ],
-              ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 18,
-              child: Center(
-                child: FloatingNavbarGuruWidget(
-                  activeIndex: 0,
-                  onTapHome: () {},
-                  onTapAdd: () {
-                    tampilkanDialogBuatTugasAtauAsesmen(context);
-                  },
-                  onTapPresentasi: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const MonitoringKelasScreen(),
-                      ),
-                    );
-                  },
-                  onTapProfil: () => _bukaProfil(context),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -125,13 +144,13 @@ class HeaderGuruUniversalWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: DashboardGuruEmptyScreen.saffronMango,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: DashboardGuruEmptyScreen.ebonyClay,
-          width: 1.5,
+          width: 1.6,
         ),
       ),
       child: Row(
@@ -141,55 +160,99 @@ class HeaderGuruUniversalWidget extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: DashboardGuruEmptyScreen.oldLace,
               borderRadius: BorderRadius.circular(8),
             ),
-            padding: const EdgeInsets.all(4),
+            clipBehavior: Clip.antiAlias,
             child: Image.asset(
-              'assets/image/logo_simukit.png',
-              fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Icon(
-                Icons.build_circle_rounded,
-                color: DashboardGuruEmptyScreen.ebonyClay,
-                size: 26,
-              ),
-            ),
-          ),
-          Text(
-            title,
-            style: const TextStyle(
-              fontFamily: 'Baloo',
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: DashboardGuruEmptyScreen.ebonyClay,
-            ),
-          ),
-          const Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                'SimuKit',
-                style: TextStyle(
-                  fontFamily: 'Baloo',
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: DashboardGuruEmptyScreen.oldLace,
-                  height: 1.0,
-                ),
-              ),
-              Text(
-                'Simulasi Merakit',
-                style: TextStyle(
-                  fontFamily: 'Baloo',
-                  fontSize: 8.5,
-                  fontWeight: FontWeight.w700,
+              'assets/image/logoutama.png',
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Image.asset(
+                'assets/simukitlanding.png',
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                  Icons.build_circle_rounded,
                   color: DashboardGuruEmptyScreen.ebonyClay,
+                  size: 34,
                 ),
               ),
-            ],
+            ),
+          ),
+          Expanded(
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.baloo2(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: DashboardGuruEmptyScreen.ebonyClay,
+              ),
+            ),
+          ),
+          Image.asset(
+            'assets/image/logoteks.png',
+            height: 32,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => const Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _HeaderGuruStrokeText(
+                  text: 'SimuKit',
+                  fontSize: 16,
+                  strokeWidth: 2.6,
+                ),
+                _HeaderGuruStrokeText(
+                  text: 'Simulasi Merakit',
+                  fontSize: 7.5,
+                  strokeWidth: 1.8,
+                ),
+              ],
+            ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _HeaderGuruStrokeText extends StatelessWidget {
+  final String text;
+  final double fontSize;
+  final double strokeWidth;
+
+  const _HeaderGuruStrokeText({
+    required this.text,
+    required this.fontSize,
+    required this.strokeWidth,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final style = GoogleFonts.baloo2(
+      fontSize: fontSize,
+      fontWeight: FontWeight.w800,
+      height: 1.05,
+    );
+
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: style.copyWith(
+            foreground: Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = strokeWidth
+              ..strokeJoin = StrokeJoin.round
+              ..color = DashboardGuruEmptyScreen.ebonyClay,
+          ),
+        ),
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: style.copyWith(color: DashboardGuruEmptyScreen.oldLace),
+        ),
+      ],
     );
   }
 }
@@ -219,7 +282,7 @@ class FloatingNavbarGuruWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: DashboardGuruEmptyScreen.ebonyClay,
-          width: 1.6,
+          width: 2.0,
         ),
       ),
       child: Row(

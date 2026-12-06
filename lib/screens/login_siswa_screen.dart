@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 import 'register_siswa_screen.dart';
 import 'siswa_berhasil_screen.dart';
 import 'siswa_gagal_screen.dart';
@@ -13,13 +15,12 @@ class LoginSiswaScreen extends StatefulWidget {
 class _LoginSiswaScreenState extends State<LoginSiswaScreen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  bool _obscurePassword = true;
 
-  // Palet Warna Resmi Figma SimuKit
   static const Color ebonyClay = Color(0xFF252444);
   static const Color orangeMango = Color(0xFFF7D15F);
   static const Color saffronMango = Color(0xFFEBC558);
   static const Color oldLace = Color(0xFFFEF4EA);
-  static const Color arrowTeal = Color(0xFF145374);
 
   @override
   void dispose() {
@@ -32,18 +33,34 @@ class _LoginSiswaScreenState extends State<LoginSiswaScreen> {
     final username = _usernameController.text.trim();
     final password = _passwordController.text.trim();
 
-    // Simulasi validasi (Berhasil jika username diisi & password == '123')
-    if (username.isNotEmpty && password == '123') {
+    if (username.isNotEmpty && password.isNotEmpty) {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const SiswaBerhasilScreen()),
+        MaterialPageRoute(builder: (_) => const SiswaBerhasilScreen()),
       );
     } else {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const SiswaGagalScreen()),
+        MaterialPageRoute(builder: (_) => const SiswaGagalScreen()),
       );
     }
+  }
+
+  InputDecoration _fieldDecoration({Widget? suffixIcon}) {
+    return InputDecoration(
+      filled: true,
+      fillColor: oldLace,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      suffixIcon: suffixIcon,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: ebonyClay, width: 1.6),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: ebonyClay, width: 2.2),
+      ),
+    );
   }
 
   @override
@@ -51,216 +68,194 @@ class _LoginSiswaScreenState extends State<LoginSiswaScreen> {
     return Scaffold(
       backgroundColor: oldLace,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // 1. Tombol Kembali (Panah biru teal di kiri atas)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back_rounded,
-                    color: arrowTeal,
-                    size: 36,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: InkWell(
+                      onTap: () => Navigator.pop(context),
+                      borderRadius: BorderRadius.circular(12),
+                      child: const Padding(
+                        padding: EdgeInsets.all(6),
+                        child: Icon(
+                          Icons.arrow_back_rounded,
+                          color: ebonyClay,
+                          size: 30,
+                        ),
+                      ),
+                    ),
                   ),
-                  onPressed: () => Navigator.pop(context),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              // 2. Logo Kotak Utama
-              Center(
-                child: Container(
-                  width: 155,
-                  height: 155,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Container(
+                      width: 155,
+                      height: 155,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.asset(
+                        'assets/image/logoutama.png',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Image.asset(
-                    'assets/image/logoutama.png',
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 14),
-
-              // 3. Logo Teks "SimuKit" (sesuai frame Login Siswa)
-              Center(
-                child: Image.asset(
-                  'assets/image/SimuKit-1.png',
-                  height: 46,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Image.asset(
+                  const SizedBox(height: 14),
+                  Center(
+                    child: Image.asset(
                       'assets/image/logoteks.png',
                       height: 46,
                       fit: BoxFit.contain,
-                    );
-                  },
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              // 4. Judul Halaman "Login Siswa"
-              const Center(
-                child: Text(
-                  'Login Siswa',
-                  style: TextStyle(
-                    fontFamily: 'Baloo',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: ebonyClay,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              // 5. Input Username/Email
-              _buildInputLabel('Username/Email'),
-              const SizedBox(height: 6),
-              _buildTextField(
-                controller: _usernameController,
-                isPassword: false,
-                keyboardType: TextInputType.emailAddress,
-              ),
-
-              const SizedBox(height: 18),
-
-              // 6. Input Password
-              _buildInputLabel('Password'),
-              const SizedBox(height: 6),
-              _buildTextField(
-                controller: _passwordController,
-                isPassword: true,
-              ),
-
-              const SizedBox(height: 28),
-
-              // 7. Tombol Login Kuning dengan Hard Shadow
-              _TombolLoginSiswaNeo(
-                onTap: _prosesLoginSiswa,
-                backgroundColor: saffronMango,
-                pressedColor: orangeMango,
-              ),
-
-              const SizedBox(height: 16),
-
-              // 8. Teks "Atau"
-              const Center(
-                child: Text(
-                  'Atau',
-                  style: TextStyle(
-                    fontFamily: 'Baloo',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: ebonyClay,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              // 9. Link Register Siswa
-              Center(
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const RegisterSiswaScreen(),
-                      ),
-                    );
-                  },
-                  child: const Text(
-                    'Klik Disini Untuk Register',
-                    style: TextStyle(
-                      fontFamily: 'Baloo',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: ebonyClay,
-                      decoration: TextDecoration.underline,
-                      decorationColor: ebonyClay,
-                      decorationThickness: 1.5,
                     ),
                   ),
-                ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Login Siswa',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.baloo2(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: ebonyClay,
+                      height: 1.15,
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  Text(
+                    'Username/Email',
+                    style: GoogleFonts.baloo2(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: ebonyClay,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextField(
+                    controller: _usernameController,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    style: GoogleFonts.baloo2(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: ebonyClay,
+                    ),
+                    decoration: _fieldDecoration(),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'Password',
+                    style: GoogleFonts.baloo2(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: ebonyClay,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: _obscurePassword,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _prosesLoginSiswa(),
+                    style: GoogleFonts.baloo2(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: ebonyClay,
+                    ),
+                    decoration: _fieldDecoration(
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() => _obscurePassword = !_obscurePassword);
+                        },
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_off_rounded
+                              : Icons.visibility_rounded,
+                          color: ebonyClay,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  _NeoButton(
+                    label: 'Login',
+                    onTap: _prosesLoginSiswa,
+                    backgroundColor: saffronMango,
+                    pressedColor: orangeMango,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Atau',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.baloo2(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: ebonyClay,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RegisterSiswaScreen(),
+                          ),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        child: Text(
+                          'Klik Disini Untuk Register',
+                          style: GoogleFonts.baloo2(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: ebonyClay,
+                            decoration: TextDecoration.underline,
+                            decorationColor: ebonyClay,
+                            decorationThickness: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
-
-  Widget _buildInputLabel(String text) {
-    return Text(
-      text,
-      style: const TextStyle(
-        fontFamily: 'Baloo',
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        color: ebonyClay,
-      ),
-    );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required bool isPassword,
-    TextInputType keyboardType = TextInputType.text,
-  }) {
-    return Container(
-      height: 50,
-      decoration: BoxDecoration(
-        color: oldLace,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: ebonyClay, width: 1.5),
-      ),
-      child: TextField(
-        controller: controller,
-        obscureText: isPassword,
-        keyboardType: keyboardType,
-        style: const TextStyle(
-          fontFamily: 'Baloo',
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: ebonyClay,
-        ),
-        decoration: const InputDecoration(
-          border: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        ),
-      ),
-    );
-  }
 }
 
-class _TombolLoginSiswaNeo extends StatefulWidget {
-  final VoidCallback onTap;
-  final Color backgroundColor;
-  final Color pressedColor;
-
-  const _TombolLoginSiswaNeo({
+class _NeoButton extends StatefulWidget {
+  const _NeoButton({
+    required this.label,
     required this.onTap,
     required this.backgroundColor,
     required this.pressedColor,
   });
 
+  final String label;
+  final VoidCallback onTap;
+  final Color backgroundColor;
+  final Color pressedColor;
+
   @override
-  State<_TombolLoginSiswaNeo> createState() => _TombolLoginSiswaNeoState();
+  State<_NeoButton> createState() => _NeoButtonState();
 }
 
-class _TombolLoginSiswaNeoState extends State<_TombolLoginSiswaNeo> {
+class _NeoButtonState extends State<_NeoButton> {
   bool _isPressed = false;
 
   @override
@@ -274,7 +269,7 @@ class _TombolLoginSiswaNeoState extends State<_TombolLoginSiswaNeo> {
       onTapCancel: () => setState(() => _isPressed = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 90),
-        height: 50,
+        height: 48,
         transform: Matrix4.translationValues(
           _isPressed ? 1.0 : 0.0,
           _isPressed ? 2.5 : 0.0,
@@ -282,27 +277,26 @@ class _TombolLoginSiswaNeoState extends State<_TombolLoginSiswaNeo> {
         ),
         decoration: BoxDecoration(
           color: _isPressed ? widget.pressedColor : widget.backgroundColor,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: _LoginSiswaScreenState.ebonyClay,
-            width: 1.5,
+            width: 1.8,
           ),
           boxShadow: _isPressed
               ? []
               : const [
                   BoxShadow(
                     color: _LoginSiswaScreenState.ebonyClay,
-                    offset: Offset(0, 3),
+                    offset: Offset(0, 3.5),
                     blurRadius: 0,
                   ),
                 ],
         ),
         alignment: Alignment.center,
-        child: const Text(
-          'Login',
-          style: TextStyle(
-            fontFamily: 'Baloo',
-            fontSize: 18,
+        child: Text(
+          widget.label,
+          style: GoogleFonts.baloo2(
+            fontSize: 17,
             fontWeight: FontWeight.w800,
             color: _LoginSiswaScreenState.ebonyClay,
           ),
